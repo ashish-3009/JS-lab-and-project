@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Business Card Generator</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+      margin: 0;
+    }
+
+    nav {
+      background: #ec4af7;
+      padding: 15px 0;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 20px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 30px 25px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      width: 380px;
+      margin: 60px auto;
+      text-align: center;
+    }
+
+    input, select {
+      width: 90%;
+      padding: 10px;
+      margin: 6px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      outline: none;
+      font-size: 14px;
+    }
+
+    button {
+      margin-top: 10px;
+      width: 95%;
+      background: #d54af7;
+      color: white;
+      border: none;
+      padding: 10px;
+      font-size: 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #3651c9;
+      transform: scale(1.03);
+    }
+
+    .card {
+      margin-top: 25px;
+      padding: 20px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .card img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #4A6CF7;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      margin: 8px 0 5px;
+      font-size: 20px;
+      color: #222;
+    }
+
+    .card p {
+      margin: 5px 0;
+      font-size: 14px;
+      color: #444;
+    }
+
+    .card strong {
+      color: #4A6CF7;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <div class="container">
+    <h2>💼 Digital Business Card Generator</h2>
+
+    <input type="text" id="name" placeholder="Enter Your Name">
+    <input type="text" id="title" placeholder="Enter Your Job Title">
+    <input type="email" id="email" placeholder="Enter Your Email">
+    <input type="text" id="phone" placeholder="Enter Your Phone Number">
+    <input type="file" id="imageInput" accept="image/*">
+    <select id="color">
+      <option value="#4A6CF7">Blue</option>
+      <option value="#38b000">Green</option>
+      <option value="#ff6700">Orange</option>
+      <option value="#6f42c1">Purple</option>
+    </select>
+
+    <button onclick="generateCard()">Generate Card</button>
+    <div id="cardArea"></div>
+  </div>
+
+  <script>
+    function generateCard() {
+      const name = document.getElementById('name').value;
+      const title = document.getElementById('title').value;
+      const email = document.getElementById('email').value;
+      const phone = document.getElementById('phone').value;
+      const color = document.getElementById('color').value;
+      const imageFile = document.getElementById('imageInput').files[0];
+
+      if (name === "" || email === "") {
+        alert("Please enter at least your name and email!");
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const imageSrc = imageFile ? e.target.result : "https://via.placeholder.com/90";
+        const cardHTML = `
+          <div class="card" style="border-top: 6px solid ${color};">
+            <img src="${imageSrc}" alt="Profile">
+            <h3>${name}</h3>
+            <p><strong>${title}</strong></p>
+            <p>📧 ${email}</p>
+            <p>📞 ${phone}</p>
+          </div>
+        `;
+        document.getElementById('cardArea').innerHTML = cardHTML;
+      };
+
+      if (imageFile) reader.readAsDataURL(imageFile);
+      else {
+        document.getElementById('cardArea').innerHTML = `
+          <div class="card" style="border-top: 6px solid ${color};">
+            <img src="https://via.placeholder.com/90" alt="Profile">
+            <h3>${name}</h3>
+            <p><strong>${title}</strong></p>
+            <p>📧 ${email}</p>
+            <p>📞 ${phone}</p>
+          </div>`;
+      }
+    }
+  </script>
+</body>
+</html>
